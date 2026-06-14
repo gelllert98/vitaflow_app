@@ -3,6 +3,7 @@ import { useState, useEffect, useRef } from "react";
 const NAV_LINKS = [
   { label: "Szolgáltatások", href: "#services" },
   { label: "Összetevők", href: "#ingredients" },
+  { label: "BLS Képzés", href: "#bls-training" },
   { label: "Árak", href: "#prices" },
   { label: "Miért mi?", href: "#why" },
   { label: "Kinek?", href: "#audience" },
@@ -38,9 +39,9 @@ const SERVICES = [
         <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0016.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 002 8.5c0 2.3 1.5 4.05 3 5.5l7 7 7-7z"/>
       </svg>
     ),
-    title: "Prémium infúziós terápiák",
+    title: "Prémium infúziós szolgáltatások",
     sub: "Regeneráció",
-    desc: "Személyre szabott, orvosi minőségű infúziós kezelések a szervezet mélyreható regenerációjáért.",
+    desc: "Gondosan összeállított vitamin- és ásványianyag-tartalmú infúziós kezelések, egészségügyi szakemberek közreműködésével, egyéni állapotfelmérést követően.",
   },
   {
     icon: (
@@ -51,7 +52,7 @@ const SERVICES = [
     ),
     title: "Sportolók támogatása",
     sub: "Teljesítmény",
-    desc: "Célzott infúziós protokollok versenysportolóknak és aktív embereknek a csúcsteljesítmény eléréséhez.",
+    desc: "Célzott infúziós protokollok versenysportolóknak és aktív emberekneka csúcsteljesítmény eléréséhez.",
   },
   {
     icon: (
@@ -61,8 +62,8 @@ const SERVICES = [
       </svg>
     ),
     title: "Regeneráció és fejlődés",
-    sub: "Folyamatosan",
-    desc: "Rendszeres kezelési programok a szervezet folyamatos megújulásáért és hosszú távú egészségért.",
+    sub: "Folyamatosság",
+    desc: "Rendszeres kezelési programok a szervezet folyamatos megújulásáért és hosszú távú egészségéért.",
   },
   {
     icon: (
@@ -71,37 +72,57 @@ const SERVICES = [
         <path d="M22 3h-6a4 4 0 00-4 4v14a3 3 0 013-3h7z"/>
       </svg>
     ),
-    title: "Edukáció / BLS Oktatás",
+    title: "BLS és elsősegélynyújtó képzés",
     sub: "Tudás",
     desc: "Alapszintű életmentési oktatás (BLS) és egészségügyi ismeretek terjesztése közösségi szinten.",
   },
 ];
 
 const INGREDIENTS = [
-  { name: "C-VITAMIN", symbol: "C", desc: "Erősíti az immunrendszert, antioxidáns védelmet nyújt és támogatja a kollagéntermelést.", color: "from-orange-500/20 to-cyan-500/10" },
-  { name: "MAGNÉZIUM", symbol: "Mg", desc: "Hozzájárul az izom- és idegrendszer működéséhez, csökkenti a fáradtságot és kimerültséget.", color: "from-cyan-500/20 to-blue-500/10" },
-  { name: "KALCIUM", symbol: "Ca", desc: "Szerepet játszik a csontok és a fogak egészségének megőrzésében, valamint az izomműködésben.", color: "from-slate-400/20 to-cyan-500/10" },
-  { name: "GLUTATION", symbol: "GSH", desc: "A sejtek 'védőpajzsa', erős antioxidáns, támogatja a máj méregtelenítő folyamatait.", color: "from-emerald-500/20 to-cyan-500/10" },
-  { name: "CINK", symbol: "Zn", desc: "Támogatja az immunrendszert, a sebgyógyulást és a sejtek regenerációját.", color: "from-blue-500/20 to-cyan-400/10" },
-  { name: "SZELÉN", symbol: "Se", desc: "Erős antioxidáns, védi a sejteket az oxidatív stressz ellen és támogatja az immunválaszt.", color: "from-violet-500/20 to-cyan-500/10" },
-  { name: "B KOMPLEX", symbol: "B+", desc: "Támogatja az energy-anyagcserét, az idegrendszer működését és csökkenti a fáradtságérzetet.", color: "from-yellow-500/20 to-cyan-500/10" },
+  { name: "C-VITAMIN", symbol: "C", desc: "Hozzájárul az immunrendszer normál működéséhez, a sejtek oxidatív stresszel szembeni védelméhez, valamint a fáradtság csökkentéséhez.", color: "from-orange-500/20 to-cyan-500/10" },
+  { name: "B-KOMPLEX", symbol: "B+", desc: "Támogatják az idegrendszer normál működését, az energiatermelő anyagcsere-folyamatokat, valamint hozzájárulnak a fáradtság és kifáradás csökkentéséhez.", color: "from-yellow-500/20 to-cyan-500/10" },
+  { name: "MAGNÉZIUM", symbol: "Mg", desc: "Szerepet játszik az idegrendszer és az izmok normál működésében, valamint hozzájárul a fáradtság csökkentéséhez.", color: "from-cyan-500/20 to-blue-500/10" },
+  { name: "CINK", symbol: "Zn", desc: "Esszenciális nyomelem, amely hozzájárul az immunrendszer normál működéséhez és a sebgyógyuláshoz.", color: "from-blue-500/20 to-cyan-400/10" },
+  { name: "SZELÉN", symbol: "Se", desc: "Hozzájárul az immunrendszer és a pajzsmirigy normál működéséhez, valamint a sejtek oxidatív stresszel szembeni védelméhez.", color: "from-violet-500/20 to-cyan-500/10" },
+  { name: "GLUTATION", symbol: "GSH", desc: "A szervezetben természetesen jelenlévő antioxidáns, amely részt vesz a sejtek oxidatív stresszel szembeni védelmében.", color: "from-emerald-500/20 to-cyan-500/10" },
+  { name: "KALCIUM", symbol: "Ca", desc: "Hozzájárul a normál csontozat és fogazat fenntartásához, valamint az izmok és az idegrendszer normál működéséhez.", color: "from-slate-400/20 to-cyan-500/10" },
 ];
 
 const CARE_PRICES = [
+  { time: "Napi 2 órás felügyelet", price: "14 000 Ft-tól" },
   { time: "4 órás felügyelet", price: "16 000 Ft-tól" },
   { time: "6 órás felügyelet", price: "22 000 Ft-tól" },
   { time: "8 órás felügyelet", price: "30 000 Ft-tól" },
   { time: "12 órás felügyelet", price: "40 000 Ft-tól" },
 ];
 
-const NURSING_PRICES = [
-  { task: "Katéterezés / katétercsere", price: "12 000 Ft-tól" },
-  { task: "Infúzió bekötése és felügyelete", price: "15 000 Ft-tól", popular: true },
-  { task: "Komplex sebkezelés, sebkötözés", price: "9 500 Ft-tól" },
-  { task: "Egyszerű sebkötözés / varratszedés", price: "7 000 Ft-tól" },
-  { task: "Injekció beadása (bőr alá / izomba)", price: "7 000 Ft-tól" },
-  { task: "Sztómazsák csere és tanácsadás", price: "8 500 Ft-tól" },
-  { task: "Vérvétel otthonában", price: "7 000 Ft-tól" },
+const HOME_NURSING_SERVICES = [
+  {
+    title: "Katéter behelyezése vagy cseréje (hozott katéterrel)",
+    price: "18 000 Ft",
+    desc: "Hólyagkatéter szakszerű, steril cseréje és behelyezése a szövődmények és fertőzések maximális megelőzésével."
+  },
+  {
+    title: "Infúziós terápia és menedzsment",
+    price: "18 000 Ft",
+    desc: "Kezelőorvos által elrendelt infúziós kúrák szakszerű bekötése és felügyelete, a beteg állapotának és életfunkcióinak (vérnyomás, pulzus) folyamatos monitorozása mellett.",
+    popular: true
+  },
+  {
+    title: "Injekció beadása",
+    price: "15 000 Ft",
+    desc: "Orvosi előírásra subcutan (bőr alá) vagy intramuscularis (izomba) adandó injekciók precíz beadása."
+  },
+  {
+    title: "Komplex sebkezelés és szakszerű kötözés",
+    price: "18 000 Ft",
+    desc: "Nehezen gyógyuló, krónikus sebek (pl. lábszárfekély, diabéteszes láb szövődményei) vagy műtéti sebek professzionális tisztítása, fertőtlenítése és modern kötszerekkel történő ellátása."
+  },
+  {
+    title: "Sztómagondozás",
+    price: "14 000 Ft-tól",
+    desc: "Sztómával élő betegek szakszerű ellátása, zsákcsere, bőrápolás és tanácsadás."
+  }
 ];
 
 const PRICE_NOTES = [
@@ -110,16 +131,16 @@ const PRICE_NOTES = [
   "A szükséges speciális eszközöket és anyagokat (pl. kötszerek, katéterek, infúziós szerelékek) a beteg vagy hozzátartozó biztosítja.",
   "Amennyiben az eszközöket a VitaFlow Plus biztosítja, azok költsége a szolgáltatási díjon felül, előzetes egyeztetés alapján kerül felszámításra.",
   "Az első telefonos konzultáció és igényfelmérés teljesen díjmentes.",
-  "Rendszeres ellátás vagy hosszabb távú együttműködés esetén egyedi kedvezményt biztosuntunk.",
+  "Rendszeres ellátás vagy hosszabb távú együttműködés esetén egyedi kedvezményt biztosítunk.",
 ];
 
 const BENEFITS = [
   "Gyors és hatékony felszívódás",
-  "100%-os biohasznosulás",
+  "100%-os biohasznosulás intravénás alkalmazás esetén",
   "Személyre szabott támogatás",
-  "Fáradtság, stressz és kimerültség ellen",
-  "Immunerősítés és regeneráció támogatása",
-  "Energia, vitalitás és közérzet növelése",
+  "A szervezet tápanyagellátásának kiegészítése",
+  "A regenerációs folyamatok támogatása",
+  "A vitalitás és az általános jóllét támogatása",
 ];
 
 const AUDIENCE = [
@@ -128,6 +149,29 @@ const AUDIENCE = [
   { icon: "🛡", text: "Legyengült immunrendszer esetén" },
   { icon: "🧠", text: "Stresszes, kimerítő időszakokban" },
   { icon: "💚", text: "Általános egészségmegőrzésre" },
+];
+
+const BLS_TOPICS = [
+  "Az életjelenségek felismerése és a segítséghívás szabályai",
+  "Alapszintű újraélesztés (BLS) és AED használata",
+  "Légúti idegentest okozta fulladás ellátása felnőtt- és gyermekkorban",
+  "Vérzések felismerése, vérzéscsillapítás és alapvető sebellátás",
+  "Törések, ficamok és rándulások elsődleges ellátása",
+  "Teendők közúti balesetek helyszínén",
+  "A sokkos állapot felismerése és ellátásának alapjai",
+  "Égési sérülések és mérgezések elsősegélye",
+  "Mellkasi fájdalom, stroke és görcsroham felismerése",
+  "Gyakorlati készségfejlesztés szituációs feladatokon keresztül"
+];
+
+const BLS_AUDIENCE = [
+  "Magánszemélyeknek",
+  "Gépjárművezetőknek és jogosítványszerzőknek",
+  "Szülőknek",
+  "Pedagógusoknak",
+  "Gyermekekkel foglalkozó szakembereknek",
+  "Cégek és intézmények munkatársainak",
+  "Mindenkinek, aki szeretne felkészülten reagálni vészhelyzetben"
 ];
 
 function IVDropletLogo() {
@@ -308,35 +352,7 @@ export default function App() {
           </h1>
 
           <p className="fade-up-d2 max-w-3xl mx-auto text-slate-300 text-base md:text-lg leading-relaxed mb-8 font-body">
-            Mentősként és sürgősségi szakemberként a hivatásunk a biztonságról és a segítségnyújtásról szól.
-            A VitaFlow Plus alapítóiként ezt a tapasztalatot és elkötelezettséget hozzuk el egy olyan prémium szolgáltatás formájában, 
-            amely az Ön egészségét, kényelmét és egyensúlyát szolgálja.
-            Célunk, hogy otthona békéjében biztosítsuk mindazt, mi a regenerációhoz és a testi-lelki harmóniához szükséges.
-          </p>
-
-          <div className="fade-up-d3 max-w-2xl mx-auto text-left bg-slate-900/50 backdrop-blur-md border border-slate-800 p-6 md:p-8 rounded-2xl mb-10 space-y-4">
-            <div className="flex items-start gap-3">
-              <span className="text-cyan-400 text-xl mt-0.5">✦</span>
-              <p className="text-slate-300 font-body text-sm md:text-base">
-                <strong className="text-white">Otthonápolás:</strong> Mert a gyógyulás és a figyelem a megszokott környezetben a leghatékonyabb.
-              </p>
-            </div>
-            <div className="flex items-start gap-3">
-              <span className="text-cyan-400 text-xl mt-0.5">✦</span>
-              <p className="text-slate-300 font-body text-sm md:text-base">
-                <strong className="text-white">Vitamininfúziós terápiák:</strong> Mert a testének olykor gyors és tiszta energiára van szüksége a megújuláshoz.
-              </p>
-            </div>
-            <div className="flex items-start gap-3">
-              <span className="text-cyan-400 text-xl mt-0.5">✦</span>
-              <p className="text-slate-300 font-body text-sm md:text-base">
-                <strong className="text-white">BLS oktatás:</strong> Mert az életmentés alapjait elsajátítani a legnagyobb magabiztosságot adja.
-              </p>
-            </div>
-          </div>
-
-          <p className="fade-up-d3 text-cyan-300 text-base md:text-xl font-display font-semibold mb-10 tracking-wide">
-            Szakértelmünkkel és figyelmünkkel támogatjuk Önt a mindennapokban. Forduljon hozzánk bizalommal!
+            A VitaFlow Plus mögött több mint egy évtizedes sürgősségi és mentőellátásban szerzett tapasztalat áll. Hiszünk abban, hogy a magas színvonalú gondoskodás, a biztonság és az odafigyelés nem érhet véget a kórház falain kívül. Küldetésünk, hogy professzionális, diszkrét és kényelmes otthoni szolgáltatást nyújtsunk azok számára, akik értékelik a szakértelmet és a személyre szabott törődést.
           </p>
 
           <div className="fade-up-d4 flex flex-col items-center justify-center gap-4">
@@ -400,11 +416,68 @@ export default function App() {
                 </div>
               </div>
             ))}
+            
             <div className="card-hover group col-span-1 sm:col-span-2 lg:col-span-3 xl:col-span-1 bg-gradient-to-br from-cyan-500/20 to-blue-600/15 border border-cyan-500/30 rounded-2xl p-6 flex flex-col justify-center items-center text-center relative overflow-hidden">
-              <div className="text-4xl mb-3">⚗️</div>
-              <p className="font-display font-bold text-lg text-cyan-300 mb-2">Prémium Formula</p>
-              <p className="text-slate-400 text-xs font-body">Orvosi minőségű, validált összetételű infúziós támogatás.</p>
+              <div className="text-4xl mb-3">🧪</div>
+              <p className="font-display font-bold text-lg text-cyan-300 mb-2">VitaFlow Plus</p>
+              <p className="text-slate-300 text-xs font-body mb-3 leading-relaxed">A VitaFlow Plus szolgáltatásai a közérzet támogatását és a szervezet tápanyagellátásának kiegészítését szolgálják, a mindennapi terheléshez igazodva.</p>
+              <p className="text-slate-500 text-[10px] font-body italic border-t border-slate-800 pt-2">A vitamininfúziós kezelések nem helyettesítik az orvosi vizsgálatot és kezelést.</p>
             </div>
+          </div>
+        </div>
+      </section>
+
+      {/* BLS & FIRST AID TRAINING */}
+      <section id="bls-training" className="py-24 relative overflow-hidden border-t border-b border-slate-900 bg-slate-950/40">
+        <div className="max-w-6xl mx-auto px-6 relative z-10">
+          <div className="text-center mb-16">
+            <p className="text-cyan-400 text-xs tracking-[0.3em] uppercase font-body mb-3">Életmentő Kompetenciák</p>
+            <h2 className="font-display font-bold text-3xl md:text-5xl text-white mb-4">BLS és elsősegélynyújtó képzés</h2>
+            <p className="max-w-2xl mx-auto text-cyan-300 font-display text-lg font-semibold mt-2">Tudja, hogyan segítene egy váratlan vészhelyzetben?</p>
+            <GlowDivider />
+          </div>
+
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start mb-16">
+            <div className="space-y-6 text-slate-300 font-body text-base leading-relaxed">
+              <p>Egy közúti baleset, munkahelyi rosszullét vagy akár egy otthoni baleset bárkivel megtörténhet. Az első percekben nyújtott segítség sok esetben döntő jelentőségű lehet.</p>
+              <p>Képzésünk célja, hogy a résztvevők magabiztos, gyakorlatias tudást szerezzenek az alapvető életmentő beavatkozásokról és az elsősegélynyújtás legfontosabb lépéseiről.</p>
+              <p>Oktatóink több éves sürgősségi és prehospitális tapasztalattal rendelkező szakemberek, akik valós helyzeteken keresztül adják át a mindennapokban is alkalmazható ismereteket.</p>
+              <p>A tanfolyam során biztonságos, támogató környezetben sajátíthatja el azokat a készségeket, amelyek segítségével hatékonyan és higgadtan tud cselekedni baj esetén.</p>
+              <div className="p-4 rounded-xl border border-cyan-500/20 bg-cyan-500/5 italic text-center font-display text-lg text-white font-medium">
+                "Az elsősegélynyújtás nem csupán tudás – olyan készség, amely egy napon akár életet is menthet."
+              </div>
+            </div>
+
+            <div className="bg-slate-900/80 backdrop-blur-md border border-slate-800 rounded-2xl p-6 md:p-8">
+              <h3 className="font-display font-bold text-xl text-white mb-4 flex items-center gap-2">
+                <span className="text-cyan-400">📋</span> A képzés fő témakörei
+              </h3>
+              <ul className="space-y-2.5">
+                {BLS_TOPICS.map((topic, index) => (
+                  <li key={index} className="flex items-start gap-3 text-sm text-slate-300 font-body">
+                    <span className="text-cyan-500 mt-0.5">✔</span>
+                    <span>{topic}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+
+          <div className="bg-slate-900/40 border border-slate-800 rounded-2xl p-6 md:p-8 text-center mb-12">
+            <h3 className="font-display font-bold text-xl text-white mb-6">Kinek ajánljuk?</h3>
+            <div className="flex flex-wrap justify-center gap-3">
+              {BLS_AUDIENCE.map((item, idx) => (
+                <span key={idx} className="px-4 py-2 rounded-full border border-slate-700 bg-slate-800/50 text-sm text-slate-300 font-body">
+                  {item}
+                </span>
+              ))}
+            </div>
+          </div>
+
+          <div className="text-center mt-12">
+            <a href="tel:+36307587625" className="glow-btn inline-block px-8 py-4 rounded-full bg-gradient-to-r from-cyan-500 to-blue-600 text-white font-bold tracking-wide font-display uppercase text-base md:text-lg">
+              Tanuljon életet menteni – BLS és elsősegélynyújtó tanfolyam
+            </a>
           </div>
         </div>
       </section>
@@ -448,35 +521,43 @@ export default function App() {
               </div>
             </div>
 
-            {/* Egyszeri szakápolási feladatok */}
+            {/* Otthoni Szakápolási Szolgáltatások */}
             <div className="lg:col-span-7 bg-slate-900/70 backdrop-blur-xl border border-slate-800 rounded-3xl p-6 md:p-8">
               <div className="inline-block px-3 py-1 rounded-md bg-cyan-500/10 border border-cyan-500/20 text-cyan-400 text-xs font-bold tracking-wider uppercase font-display mb-4">
-                Vizitdíjak (Kiszállással)
+                Otthoni Szakápolási Szolgáltatások
               </div>
-              <h3 className="font-display font-bold text-xl text-white mb-2">Egyszeri Szakápolási Feladatok</h3>
+              <h3 className="font-display font-bold text-xl text-white mb-2">Professzionális ellátás a megszokott, megnyugtató otthoni környezetben.</h3>
               <p className="text-slate-400 text-xs font-body mb-6 leading-relaxed">
-                A vizitdíjak minden esetben tartalmazzák a helyszínre történő kiszállás és a szakszerű egészségügyi ellátás teljes díját.
+                Szakápolási feladatainkat szigorú sterilitási és higiéniai szabályok betartásával végezzük, így megkíméljük a beteget a megterhelő utazástól és a kórházi sorban állástól.
               </p>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                {NURSING_PRICES.map((n, i) => (
-                  <div key={i} className={`p-3 rounded-xl bg-slate-950/40 border transition-all flex flex-col justify-between ${n.popular ? 'border-cyan-500/40 shadow-[0_0_15px_rgba(6,182,212,0.05)]' : 'border-slate-800/60'}`}>
-                    <span className="font-body text-xs text-slate-300 mb-2 block min-h-[32px]">{n.task}</span>
-                    <span className="font-display font-bold text-cyan-400 text-lg">{n.price}</span>
+              
+              <div className="space-y-4">
+                {HOME_NURSING_SERVICES.map((s, i) => (
+                  <div key={i} className={`p-4 rounded-xl bg-slate-950/40 border transition-all ${s.popular ? 'border-cyan-500/40 bg-gradient-to-r from-slate-950/40 via-cyan-950/10 to-slate-950/40 shadow-[0_0_15px_rgba(6,182,212,0.05)]' : 'border-slate-800/60'}`}>
+                    <div className="flex justify-between items-start gap-4 mb-1.5">
+                      <h4 className="font-display font-bold text-base text-white tracking-wide">{s.title}</h4>
+                      <span className="font-display font-bold text-cyan-400 whitespace-nowrap bg-cyan-500/5 px-2.5 py-1 rounded-md border border-cyan-500/10 text-sm">{s.price}</span>
+                    </div>
+                    <p className="text-slate-400 text-xs font-body leading-relaxed">{s.desc}</p>
                   </div>
                 ))}
+              </div>
+
+              <div className="mt-5 p-3 rounded-xl border border-amber-500/20 bg-amber-500/5 text-slate-400 text-[11px] font-body leading-relaxed italic">
+                <strong className="text-amber-400 not-italic block mb-0.5">⚠️ Fontos tájékoztató:</strong>
+                A szolgáltatás nem helyettesíti az orvosi vizsgálatot, diagnózist vagy kezelést. A kezelést minden esetben állapotfelmérés előzi meg, és a szolgáltató fenntartja a jogot a kezelés megtagadására ellenjavallat fennállása esetén.
               </div>
             </div>
           </div>
 
-          {/* Fontos tudnivalók panel */}
-          <div className="bg-slate-950/60 backdrop-blur-md border border-cyan-500/15 rounded-2xl p-6 md:p-8">
-            <h4 className="font-display font-bold text-lg text-white mb-4 flex items-center gap-2">
-              <span className="text-cyan-400">ℹ</span> Fontos tudnivalók és feltételek
-            </h4>
+          <div className="bg-slate-900/50 backdrop-blur-md border border-slate-800/80 rounded-2xl p-6 md:p-8">
+            <h3 className="font-display font-bold text-lg text-white mb-4 flex items-center gap-2">
+              <span className="text-cyan-400">💡</span> Fontos tudnivalók és feltételek
+            </h3>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               {PRICE_NOTES.map((note, i) => (
                 <div key={i} className="flex items-start gap-2.5">
-                  <span className="text-cyan-500/70 text-xs mt-1">▪</span>
+                  <span className="text-cyan-500 text-xs mt-1">▪</span>
                   <p className="text-slate-400 font-body text-xs leading-relaxed">{note}</p>
                 </div>
               ))}
@@ -485,89 +566,63 @@ export default function App() {
         </div>
       </section>
 
-      {/* WHY */}
-      <section id="why" className="py-24 relative">
-        <div className="max-w-7xl mx-auto px-6">
+      {/* WHY US */}
+      <section id="why" className="py-24 relative overflow-hidden">
+        <div className="max-w-5xl mx-auto px-6">
           <div className="text-center mb-16">
-            <p className="text-cyan-400 text-xs tracking-[0.3em] uppercase font-body mb-3">Előnyök</p>
+            <p className="text-cyan-400 text-xs tracking-[0.3em] uppercase font-body mb-3">Értékajánlat</p>
             <h2 className="font-display font-bold text-3xl md:text-5xl text-white mb-4">Miért a VitaFlow Plus?</h2>
             <GlowDivider />
           </div>
-          <div className="grid lg:grid-cols-2 gap-12 items-center">
-            <div className="space-y-4">
-              {BENEFITS.map((b, i) => (
-                <div key={i} className="flex items-center gap-4 group">
-                  <div className="w-6 h-6 rounded-full border border-cyan-500/50 bg-cyan-500/10 flex items-center justify-center flex-shrink-0 group-hover:bg-cyan-500/25 transition-all">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" className="w-3 h-3 text-cyan-400">
-                      <polyline points="20 6 9 17 4 12"/>
-                    </svg>
-                  </div>
-                  <span className="text-slate-300 font-body group-hover:text-white transition-colors">{b}</span>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 max-w-3xl mx-auto">
+            {BENEFITS.map((b, i) => (
+              <div key={i} className="flex items-center gap-4 p-4 rounded-xl bg-slate-900/40 border border-slate-800/60 backdrop-blur-sm">
+                <div className="w-8 h-8 rounded-full bg-cyan-500/10 border border-cyan-500/30 flex items-center justify-center text-cyan-400 font-bold text-sm">
+                  {i + 1}
                 </div>
-              ))}
-            </div>
-            <div className="relative flex items-center justify-center">
-              <div className="relative w-64 h-64">
-                <div className="absolute inset-0 rounded-full border border-cyan-500/20 animate-spin" style={{ animationDuration: "20s" }}/>
-                <div className="absolute inset-12 rounded-full bg-gradient-to-br from-cyan-500/20 to-blue-600/20 border border-cyan-500/30 flex items-center justify-center">
-                  <div className="text-center">
-                    <div className="font-display font-bold text-2xl text-cyan-400">VitaFlow</div>
-                    <div className="text-[10px] text-slate-400 font-body uppercase">Plus</div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* AUDIENCE */}
-      <section id="audience" className="py-24 relative">
-        <div className="max-w-7xl mx-auto px-6">
-          <div className="text-center mb-16">
-            <p className="text-cyan-400 text-xs tracking-[0.3em] uppercase font-body mb-3">Célcsoport</p>
-            <h2 className="font-display font-bold text-3xl md:text-5xl text-white mb-4">Kinek ajánljuk?</h2>
-            <GlowDivider />
-          </div>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-5 max-w-5xl mx-auto">
-            {AUDIENCE.map((a, i) => (
-              <div key={i} className="card-hover group bg-slate-900/60 backdrop-blur-md border border-slate-700/40 hover:border-cyan-500/40 rounded-2xl p-6 text-center">
-                <div className="text-4xl mb-4">{a.icon}</div>
-                <p className="text-slate-300 text-sm font-body leading-relaxed">{a.text}</p>
+                <span className="font-body text-sm text-slate-200 font-medium">{b}</span>
               </div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* CTA / FOOTER */}
-      <section id="contact" className="py-24 relative overflow-hidden">
-        <div className="relative max-w-4xl mx-auto px-6 text-center">
-          <div className="glow-btn bg-slate-900/80 backdrop-blur-xl border border-cyan-500/40 rounded-3xl p-10 md:p-14 mb-12">
-            <div className="relative">
-              <div className="flex justify-center mb-6">
-                <IVDropletLogo />
+      {/* AUDIENCE */}
+      <section id="audience" className="py-24 relative bg-slate-950/20">
+        <div className="max-w-5xl mx-auto px-6">
+          <div className="text-center mb-16">
+            <p className="text-cyan-400 text-xs tracking-[0.3em] uppercase font-body mb-3">Célcsoport</p>
+            <h2 className="font-display font-bold text-3xl md:text-5xl text-white mb-4">Kinek ajánljuk a szolgáltatásainkat?</h2>
+            <GlowDivider />
+          </div>
+          <div className="flex flex-wrap justify-center gap-4 max-w-4xl mx-auto">
+            {AUDIENCE.map((a, i) => (
+              <div key={i} className="flex items-center gap-3 px-5 py-3 rounded-full bg-slate-900/60 border border-slate-800/80 hover:border-cyan-500/30 transition-all">
+                <span className="text-xl">{a.icon}</span>
+                <span className="font-body text-sm text-slate-300 font-semibold">{a.text}</span>
               </div>
-              <h2 className="font-display font-bold text-3xl md:text-5xl text-white mb-2">
-                VitaFlow Plus
-              </h2>
-              <div className="text-xs tracking-[0.25em] text-slate-400 font-body uppercase mb-4">
-                Szakértelem. Biztonság. Emberség.
-              </div>
-              <p className="text-cyan-300 text-base md:text-lg font-body font-semibold mb-8 max-w-xl mx-auto">
-                Az Ön egészsége, kényelme és egyensúlya otthona biztonságában.
-              </p>
-              <div className="inline-flex flex-col items-center gap-1.5 px-10 py-4 rounded-full bg-gradient-to-r from-cyan-500 to-blue-600 text-white font-bold font-display uppercase shadow-[0_0_30px_rgba(6,182,212,0.4)]">
-                <a href="tel:+36307587625" className="flex items-center gap-3 text-base md:text-lg hover:text-cyan-200 transition-colors">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="w-5 h-5 text-cyan-300">
-                    <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
-                  </svg>
-                  Kapcsolat: +36 30 758 7625
-                </a>
-                <a href="mailto:vitaflowplus@gmail.com" className="text-xs md:text-sm text-cyan-100 hover:text-white transition-colors lowercase normal-case">
-                  vitaflowplus@gmail.com
-                </a>
-              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* CONTACT / FOOTER */}
+      <section id="contact" className="pt-24 pb-12 relative border-t border-slate-900 grid-bg">
+        <div className="max-w-4xl mx-auto px-6 text-center">
+          <div className="mb-12">
+            <h2 className="font-display font-bold text-3xl md:text-5xl text-white mb-4">Kapcsolat és Konzultáció</h2>
+            <p className="text-slate-400 font-body text-sm max-w-xl mx-auto">Keressen minket bizalommal, az első telefonos igényfelmérés és konzultáció teljesen ingyenes!</p>
+            <GlowDivider />
+          </div>
+
+          <div className="max-w-xl mx-auto mb-16">
+            <div className="glow-btn flex flex-col items-center px-8 py-5 rounded-3xl bg-gradient-to-r from-slate-900 via-cyan-950/20 to-slate-900 border border-cyan-500/40">
+              <div className="text-xs text-cyan-400 font-body tracking-widest uppercase mb-2 font-bold">Telefonos egyeztetés</div>
+              <a href="tel:+36307587625" className="font-display font-bold text-2xl md:text-3xl text-white hover:text-cyan-300 transition-colors tracking-wide">+36 30 758 7625</a>
+              <a href="tel:+36306163205" className="font-display font-bold text-2xl md:text-3xl text-white hover:text-cyan-300 transition-colors tracking-wide">+36 30 616 3205</a>
+              <div className="w-12 h-px bg-cyan-500/20 my-3"/>
+              <div className="text-xs text-slate-500 font-body mb-1">E-mail megkeresés</div>
+              <a href="mailto:vitaflowplus@gmail.com" className="font-body text-sm text-cyan-200 hover:text-white transition-colors lowercase tracking-wide">vitaflowplus@gmail.com</a>
             </div>
           </div>
 
@@ -582,12 +637,12 @@ export default function App() {
             </a>
           </div>
 
-          <div className="border-t border-slate-800/60 pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-600 font-body">
-            <span>© 2026 VitaFlow Plus – Mobile Healthcare & Recovery</span>
-            <span className="flex items-center gap-1.5">
-              <span className="w-1.5 h-1.5 rounded-full bg-cyan-500 animate-pulse"/>
-              Minden jog fenntartva
-            </span>
+          <div className="border-t border-slate-800/60 pt-8 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs text-slate-500 font-body">
+            <div>&copy; {new Date().getFullYear()} VitaFlow Plus. Minden jog fenntartva.</div>
+            <div className="flex gap-4">
+              <span className="hover:text-slate-400 cursor-pointer">Adatkezelési tájékoztató</span>
+              <span className="hover:text-slate-400 cursor-pointer">ÁSZF</span>
+            </div>
           </div>
         </div>
       </section>
